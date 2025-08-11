@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecureLife Insurance — Personalized Life Insurance Made Simple</title>
+  <meta name="description" content="Get a personalized life insurance plan in minutes. Licensed agent. Transparent pricing. No pressure—just guidance." />
+  <meta property="og:title" content="SecureLife Insurance — Personalized Life Insurance Made Simple" />
+  <meta property="og:description" content="Get a personalized life insurance plan in minutes. Licensed agent. Transparent pricing. No pressure—just guidance." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020; --panel:#0f172a; --muted:#94a3b8; --text:#e2e8f0; --brand:#60a5fa; --brand2:#a78bfa; --ring:#22d3ee; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+      --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 800px at 10% -10%, rgba(96,165,250,.25), transparent 60%),
+                     radial-gradient(1000px 700px at 120% 10%, rgba(167,139,250,.18), transparent 50%),
+                     var(--bg);
+         color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin-inline:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.6);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo .mark{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand2));box-shadow:0 2px 10px rgba(96,165,250,.5)}
+    .nav a{opacity:.9}
+    .nav .menu{display:flex;gap:22px}
+    .cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));padding:10px 16px;border-radius:14px;color:#0b1020;font-weight:700;box-shadow:0 8px 24px rgba(99,102,241,.35)}
+
+    /* HERO */
+    .hero{position:relative;padding:84px 0 40px}
+    .glow{position:absolute;inset:-10% -20% auto -20%;height:480px;background:radial-gradient(600px 220px at 40% 30%, rgba(34,211,238,.25), transparent 70%)}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+    .hero h1{font-size:clamp(28px,5vw,56px);line-height:1.06;margin:10px 0}
+    .lead{color:var(--muted);font-size:clamp(16px,2.3vw,19px)}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero .panel{padding:22px}
+    .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px}
+    .stat .card{padding:16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .stat h3{margin:0;font-size:22px}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* FORM */
+    form{display:grid;gap:12px}
+    .fi{display:flex;flex-direction:column;gap:6px}
+    label{font-weight:600;font-size:14px;color:#cbd5e1}
+    input,select,textarea{background:#0b1329;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:var(--text);outline:2px solid transparent;outline-offset:2px}
+    input:focus,select:focus,textarea:focus{border-color:var(--ring);box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+    .btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;border:0;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b1020}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--text)}
+
+    /* TRUST */
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+    .trust .b{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px;text-align:center;color:#cbd5e1;font-size:13px}
+
+    /* SECTIONS */
+    section{padding:54px 0}
+    h2{font-size:clamp(22px,3.8vw,34px);margin:0 0 18px}
+    .row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+
+    /* Testimonials */
+    .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    .quote .name{color:#cbd5e1;font-weight:600;margin-top:10px}
+
+    /* FAQ */
+    .faq{display:grid;gap:10px}
+    details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px}
+    details[open]{background:rgba(255,255,255,.06)}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Footer */
+    footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08);color:#9aa7b5}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+      .quotes{grid-template-columns:1fr}
+      .trust{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="SecureLife Insurance home">
+        <div class="mark" aria-hidden="true"></div>
+        <span>SecureLife Insurance</span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#plans">Plans</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#quote" class="cta">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="container grid">
+        <div>
+          <p class="lead">Licensed, independent life insurance guidance</p>
+          <h1>Protect what matters<br> with a plan built <em>around you</em>.</h1>
+          <p class="lead">Compare top-rated carriers, lock in a rate in minutes, and get human advice with zero pressure. Term, whole, and final expense options.</p>
+          <div style="display:flex;gap:12px;margin:16px 0 8px">
+            <a class="cta" href="#quote">Start your free quote</a>
+            <a class="btn secondary" href="#how">See how it works</a>
+          </div>
+
+          <div class="stat">
+            <div class="card"><h3>500+</h3><p>Families advised</p></div>
+            <div class="card"><h3>15+</h3><p>Top carriers compared</p></div>
+            <div class="card"><h3>24 hrs</h3><p>Average approval time*</p></div>
+          </div>
+
+          <div class="trust" aria-label="Trust badges">
+            <div class="b">Licensed in NY/NJ/CT</div>
+            <div class="b">A+ Rated Carriers</div>
+            <div class="b">No medical options</div>
+            <div class="b">100% free consultation</div>
+          </div>
+        </div>
+
+        <aside class="panel" id="quote" aria-labelledby="quote-title">
+          <h2 id="quote-title">Instant estimate</h2>
+          <form id="quoteForm" action="https://formspree.io/f/your-form-id" method="POST">
+            <div class="fi">
+              <label for="name">Full name</label>
+              <input id="name" name="name" placeholder="Alex Johnson" required>
+            </div>
+            <div class="fi">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="fi">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="(555) 555‑5555">
+            </div>
+            <div class="fi">
+              <label for="coverage">Coverage amount</label>
+              <select id="coverage" name="coverage">
+                <option>$100,000</option>
+                <option>$250,000</option>
+                <option selected>$500,000</option>
+                <option>$1,000,000</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label for="term">Term length</label>
+              <select id="term" name="term">
+                <option>10 years</option>
+                <option selected>20 years</option>
+                <option>30 years</option>
+              </select>
+            </div>
+            <div class="fi">
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="18" max="80" placeholder="35" required>
+            </div>
+            <button class="btn" type="submit">Get estimate</button>
+            <p style="color:#94a3b8;font-size:12px;margin:6px 0 0">*Subject to underwriting. This form sends a secure inquiry; no obligation.</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="row">
+          <div class="card"><h3>1) Quick consult</h3><p>Tell us about your goals and budget in 5 minutes. We focus on what you actually need—no upsells.</p></div>
+          <div class="card"><h3>2) Compare carriers</h3><p>We shop leading providers for the best rate and match you to term, whole, or final expense options.</p></div>
+          <div class="card"><h3>3) Apply & relax</h3><p>Most clients finish online. Some qualify for instant, no‑exam approval.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container">
+        <h2>Popular plan options</h2>
+        <div class="row">
+          <div class="card"><h3>Term Life</h3><p>Affordable protection for a set period (10–30 years). Ideal for income replacement and mortgage coverage.</p><button class="btn secondary" data-plan="Term Life">See sample rates</button></div>
+          <div class="card"><h3>Whole Life</h3><p>Lifelong coverage with cash value. Level premiums and potential dividends with select carriers.</p><button class="btn secondary" data-plan="Whole Life">See sample rates</button></div>
+          <div class="card"><h3>Final Expense</h3><p>Small permanent policies designed to cover funeral and end‑of‑life costs. Often no medical exam.</p><button class="btn secondary" data-plan="Final Expense">See sample rates</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <h2>What clients say</h2>
+        <div class="quotes">
+          <blockquote class="quote">“Made something intimidating feel easy. We were covered the same week.”<div class="name">— M. Rivera</div></blockquote>
+          <blockquote class="quote">“Explained term vs whole without jargon. We picked what fit our budget.”<div class="name">— M. Chen</div></blockquote>
+          <blockquote class="quote">“No‑pressure guidance and the best rate among three quotes.”<div class="name">— J. Patel</div></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need a medical exam?</summary>
+            <p>Many clients qualify for accelerated or no‑exam underwriting depending on health, age, and coverage amount.</p>
+          </details>
+          <details>
+            <summary>How much coverage should I get?</summary>
+            <p>A common starting point is 10–12× annual income, adjusted for debts, savings, and dependents.</p>
+          </details>
+          <details>
+            <summary>Can I change my policy later?</summary>
+            <p>Some term policies include conversion options to permanent coverage. We’ll review flexibility during your quote.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container panel" style="padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0 0 6px">Ready to get covered?</h2>
+          <p class="lead" style="margin:0">Book a free, no‑pressure consult. We’ll have sample rates in minutes.</p>
+        </div>
+        <a class="btn" href="#quote">Start your free quote</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="mark" aria-hidden="true" style="width:26px;height:26px"></div>
+        <strong>SecureLife Insurance</strong>
+      </div>
+      <div style="display:flex;gap:14px">
+        <a href="#">Licensing</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <span>© <span id="year"></span> SecureLife</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple interactive rate modal (inline for Pages)
+    const buttons = document.querySelectorAll('[data-plan]');
+    buttons.forEach(btn=>btn.addEventListener('click',()=>openModal(btn.dataset.plan)));
+
+    function openModal(plan){
+      const modal = document.createElement('div');
+      modal.setAttribute('role','dialog');
+      modal.setAttribute('aria-modal','true');
+      modal.style.position='fixed';modal.style.inset='0';modal.style.display='grid';modal.style.placeItems='center';modal.style.background='rgba(0,0,0,.5)';
+      modal.innerHTML = `
+        <div class="panel" style="max-width:720px;width:92%;padding:20px;position:relative">
+          <button aria-label="Close" id="closeModal" class="btn secondary" style="position:absolute;right:12px;top:12px">Close</button>
+          <h3 style="margin-top:6px">Sample rates — ${plan}</h3>
+          <div class="row" style="margin-top:10px">
+            <div class="card"><strong>Age 30 • $500k • 20y</strong><p>$19–$32/mo (preferred health)</p></div>
+            <div class="card"><strong>Age 40 • $500k • 20y</strong><p>$28–$49/mo (preferred)</p></div>
+            <div class="card"><strong>Age 50 • $250k • 20y</strong><p>$35–$70/mo (standard)</p></div>
+          </div>
+          <p class="lead" style="margin-top:12px">Rates are illustrative and vary by underwriting class. Get a personalized quote in minutes.</p>
+          <a class="btn" href="#quote">Start your free quote</a>
+        </div>`;
+      document.body.appendChild(modal);
+      document.getElementById('closeModal').onclick=()=>modal.remove();
+      modal.addEventListener('click',e=>{if(e.target===modal) modal.remove();});
+    }
+
+    // Client-side estimate demo (no real underwriting — just for UX)
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const age = parseInt(document.getElementById('age').value||'35',10);
+      const coverage = document.getElementById('coverage').value.replace(/[$,]/g,'');
+      const term = document.getElementById('term').value;
+      const base = (Number(coverage)/100000) * 9; // toy model per 100k
+      const ageFactor = (age<=30)?0.8:(age<=40)?1:(age<=50)?1.6:2.4;
+      const termFactor = term.includes('30')?1.35:term.includes('20')?1.1:1;
+      const est = Math.max(12, Math.round(base*ageFactor*termFactor));
+      const msg = `Estimated starting rate: $${est}/month (illustrative). A licensed agent will confirm.`;
+      alert(msg);
+      // Optionally submit to Formspree if configured
+      if(form.action.includes('formspree')) form.submit();
+    });
+  </script>
+
+  <!-- Structured data for richer previews -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "InsuranceAgency",
+    "name": "SecureLife Insurance",
+    "url": "https://yourfriend.github.io/",
+    "logo": "https://yourfriend.github.io/logo.png",
+    "areaServed": "US-NY",
+    "description": "Personalized life insurance guidance and quotes.",
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "hello@securelife.example",
+      "telephone": "+1-555-555-5555"
+    }]
+  }
+  </script>
+</body>
+</html>
